@@ -1,0 +1,10 @@
+node_modules/
+.chrome-roblox/
+.env
+.env.*
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.log
+shadow-preview.jpg

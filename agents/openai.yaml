@@ -1,0 +1,4 @@
+interface:
+  display_name: "Roblox-style Animation"
+  short_description: "Default block-character video animation workflow"
+  default_prompt: "Use $roblox-style-animation to animate this story in our block-character style."
