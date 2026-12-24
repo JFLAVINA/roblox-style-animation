@@ -30,6 +30,16 @@ after a clip. Use `--language en` for English. Review captions and pronunciation
 before muxing with `finalize.py`. The importer refuses to overwrite an existing
 output unless `--force` is supplied.
 
+For new scripts, choose a reusable narration preset. Filipino uses the local
+QnVoice model. English uses Edge TTS and sends the script text to Microsoft's
+speech service. These presets have their own voices and do not imitate the
+downloaded speakers.
+
+~~~powershell
+& $python "$skill/scripts/narrate.py" --preset filipino-story --text-file story.txt --output voice.wav
+& $python "$skill/scripts/narrate.py" --preset documentary-en --text-file story-en.txt --output voice-en.mp3
+~~~
+
 ## Living environments
 
 `assets/block-template/render3d/world-life.js` supplies reusable walkers,
