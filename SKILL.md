@@ -25,6 +25,7 @@ Use the approved 10-second chocolate handoff sample as the quality reference for
 - Keep action axes and sightlines consistent. Keep faces, props, graphics and captions inside the vertical safe area. Preview key frames and correct clipped framing, intersecting geometry, blocked action and distracting glare.
 - Use 1080 x 1920, 30 fps by default. Follow the requested length and language. Include a strong opening, readable timed captions, suitable background music, clear dialogue, and sound effects that match visible action. Use original or properly licensed audio.
 - Stage narrated events visibly. Important props should be picked up, passed, placed or touched on screen rather than appearing without an action.
+- Use the [block animation template](assets/block-template/README.md) for the editable local renderer and setup. Adapt its scene and camera paths to the story.
 - Prefer free local tools where possible. Save each project separately in the user's preferred location and preserve previous exports. Do not publish, schedule or enable automated posting unless the user asks.
 - For factual topics, verify claims with current authoritative sources. Keep source links in project notes. Do not invent visitor, safety, price, opening-hour or cultural details.
 
