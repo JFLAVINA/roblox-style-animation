@@ -1,24 +1,38 @@
-# Roblox-style animation skill
+# Roblox-style animation for Codex
 
-A Codex skill for creating original 3D block-character videos with expressive acting, varied cinematic framing, narration, music and captions.
+One Codex skill with two selectable video modes, sharing the same expressive Roblox-style characters and cinematic visual standard.
 
-## Install
+## Modes
 
-Clone or copy this repository into a folder named roblox-style-animation under your Codex skills directory. Codex also discovers repository skills under .agents/skills.
+- **Teacher Mode** creates presenter-led explainers and destination guides with animated maps, landmarks and supporting graphics. Default platform: YouTube Shorts.
+- **Standard Mode** (also called **our Standard**) creates character-led stories with acting, emotional beats, comedy or suspense. Default platform: Facebook Reels.
 
-For a personal installation, the standard location is ~/.agents/skills/roblox-style-animation. Back up an existing skill of the same name before replacing it. Restart Codex if the skill does not appear.
+Install this repository once. Then choose a mode in your prompt:
 
-## Contents
+```text
+Teacher Mode: Japan’s Fushimi Inari Shrine, Tagalog, 30 seconds. Explain the red gates and end with a useful visitor tip.
+```
 
-- SKILL.md contains the workflow and approved camera guidance.
-- agents/openai.yaml supplies optional interface metadata.
-- assets/block-template contains editable animation source and setup instructions.
-- assets/block-template/render3d/aswang-camera-example.js shows the approved camera approach. Its coordinates are specific to the Aswang scene.
+```text
+Our Standard: A funny, touching story about a young couple missing each other. Tagalog, 60 seconds.
+```
 
-## Render requirements
+The mode guides are in [references/teacher-mode.md](references/teacher-mode.md) and [references/standard-mode.md](references/standard-mode.md).
 
-See [the block template guide](assets/block-template/README.md) for Node.js, Chrome, FFmpeg and Three.js setup. Generated videos and recordings are excluded.
+## Install under Codex
 
-## Uploading
+Clone the repository into a skill directory:
 
-Create a GitHub repository and upload the contents of this folder, keeping their directory structure. Review the files before making the repository public. Add a license if you want others to have permission to reuse the code.
+```powershell
+git clone https://github.com/JFLAVINA/roblox-style-animation.git "$HOME/.agents/skills/roblox-style-animation"
+```
+
+Restart Codex or reload skills if it does not appear. If that directory already exists, back it up before replacing it.
+
+Codex also discovers skills from a project's `.agents/skills` directory. For a project-level install, clone into `.agents/skills/roblox-style-animation` from the project root.
+
+## Render resources
+
+See [the block template guide](assets/block-template/README.md) for the free local rendering setup and source template. Generated videos and recordings are not included in this repository.
+
+The shared skill prioritizes free local tools, adds suitable background music and captions by default, and never uploads or schedules videos automatically.
