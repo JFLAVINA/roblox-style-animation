@@ -5,6 +5,14 @@ description: Create original Roblox-style animated videos using either Teacher M
 
 # Roblox-style animation
 
+## First-use setup
+
+On Windows x64, check `.runtime/config.json` in this skill directory and run `scripts/doctor.py` using `.runtime/venv/Scripts/python.exe`. If setup is missing or fails, explain the free downloads and disk requirements, then run `install.ps1` with permission to install and access the network. The [README](README.md) provides a one-command installation workflow. Never assume cloning executed the installer. Do not install paid services, collect API keys or enable posting.
+
+Use the installed local QnVoice adapter `scripts/qnvoice_tts.py` for Tagalog narration. Use `scripts/edge_voice.py` for English narration or requested character voices. Edge TTS sends text to Microsoft's online service. Use `scripts/transcribe.py` for local word timestamps and SRT, `scripts/new-project.ps1` for an isolated project and `scripts/render.ps1` for the block renderer. Read the README for command examples. Check pronunciations by listening and correct awkward delivery. Use the same voice standard in both modes.
+
+Use `scripts/finalize.py` to mux the silent render with narration and a suitable licensed soundtrack. Pass the transcription JSON through `--captions` to burn word-highlighted captions. Keep the SRT alongside the finished video. Check the final duration and playback. Upscaling the template's 720p render does not create additional detail.
+
 This skill provides two formats with one shared visual identity. The user's mode phrase selects the format for the current video. Read only the matching guide before planning: [Teacher Mode](references/teacher-mode.md) or [Standard Mode](references/standard-mode.md).
 
 ## Approved visual quality baseline

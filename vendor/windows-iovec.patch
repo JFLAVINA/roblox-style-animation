@@ -1,0 +1,12 @@
+diff --git a/src/llama-moe-slot.cpp b/src/llama-moe-slot.cpp
+--- a/src/llama-moe-slot.cpp
++++ b/src/llama-moe-slot.cpp
+@@ -28,6 +28,8 @@
+ #ifdef _WIN32
+ #include <fcntl.h>
+ #include <io.h>
++// MinGW does not provide POSIX iovec; the Windows branch uses _read.
++struct iovec { void * iov_base; size_t iov_len; };
+ #else
+ #include <fcntl.h>
+ #include <sys/uio.h>

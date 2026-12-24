@@ -43,11 +43,14 @@ try{
  if(process.argv.includes("--still")){const data=await evaluate("window.captureAt("+Number(process.env.STILL_AT||1)+")");fs.writeFileSync(path.join(root,"shadow-preview.jpg"),Buffer.from(data.split(",")[1],"base64"));console.log("Shadow preview ready.");}else{
  encoder=spawn(ff,["-hide_banner","-loglevel","error","-y","-f","image2pipe","-framerate","30","-c:v","mjpeg","-i","pipe:0","-vf","scale=720:1280:flags=bilinear","-c:v","libx264","-preset","ultrafast","-crf","19","-pix_fmt","yuv420p","-an","-movflags","+faststart",path.join(root,"assets","world.mp4")],{windowsHide:true,stdio:["pipe","ignore","pipe"]});
  let err="";encoder.stderr.on("data",d=>err+=d.toString());
- for(let f=0;f<300;f++){
+ const seconds=Number(process.env.RENDER_SECONDS||10);
+ if(!Number.isFinite(seconds)||seconds<1||seconds>600)throw Error("Invalid render duration");
+ const frameCount=Math.round(seconds*30);
+ for(let f=0;f<frameCount;f++){
   const data=await evaluate("window.captureAt("+f/30+")");
   if(typeof data!=="string"||!data.startsWith("data:image/jpeg"))throw Error("Invalid frame "+f);
   if(!encoder.stdin.write(Buffer.from(data.split(",")[1],"base64")))await once(encoder.stdin,"drain");
-  if(f%30===0)console.log("Captured "+f+"/300");
+  if(f%30===0)console.log("Captured "+f+"/"+frameCount);
  }
  encoder.stdin.end();const [code]=await once(encoder,"close");if(code!==0)throw Error("FFmpeg "+code+" "+err);
  console.log("Block animation render complete.");

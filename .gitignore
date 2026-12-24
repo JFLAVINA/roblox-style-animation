@@ -1,4 +1,7 @@
 node_modules/
+.runtime/
+__pycache__/
+*.pyc
 .chrome-roblox/
 .env
 .env.*
