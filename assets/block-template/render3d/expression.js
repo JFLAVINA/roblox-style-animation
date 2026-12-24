@@ -1,4 +1,5 @@
 import {group,box,material} from "./common.js";
+import {eyeMotion} from "./eye-motion.js";
 
 const outline=material(0x22263a);
 const ice=material(0x72b9d2,{emissive:0x163348,emissiveIntensity:.28});
@@ -30,15 +31,12 @@ export function makeExpression(head,{ghost=false,older=false,seed=0}={}){
   function pose(t,o={}){
     let fear=clamp(o.fear||0,0,1),smile=clamp(o.smile||0,0,1),anger=clamp(o.anger||0,0,1);
     let talk=clamp(o.talk||0,0,1);
-    let gx=clamp(o.gazeX||0,-1,1),gy=clamp(o.gazeY||0,-1,1);
-    // A short closure with an occasional second blink, offset for each actor.
-    let period=4.15+(seed%4)*.37,phase=((t+seed*.83)%period+period)%period;
-    let bell=(x,w)=>Math.exp(-Math.pow(x/w,2));
-    let blink=Math.max(bell(phase-1.14,.085),seed%2?bell(phase-1.39,.075):0);
-    if(o.blink!==undefined)blink=clamp(o.blink,0,1);
+    const motion=eyeMotion(t,{seed,blink:o.blink,autoBlink:o.autoBlink!==false,
+      gazeX:o.gazeX||0,gazeY:o.gazeY||0,attentionAt:o.attentionAt,idleGaze:o.idleGaze??1});
+    let gx=motion.x,gy=motion.y,blink=motion.blink;
     for(let {s,socket,pupil} of eyes){
       socket.position.x=s*.127+gx*.012;
-      socket.position.y=.313+gy*.006;
+      socket.position.y=.313+gy*.004-blink*.008;
       socket.scale.x=1+fear*.12-anger*.05;
       socket.scale.y=Math.max(.045,(1-blink*.985)*(1+fear*.25-anger*.18-smile*.08));
       pupil.position.x=gx*.003;

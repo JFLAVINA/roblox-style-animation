@@ -1,4 +1,5 @@
 import {T,V,group,box,add,material,tex,tube,rng,sm} from "./common.js";
+import {eyeMotion} from "./eye-motion.js";
 
 const skin=[material(0xb87e5c),material(0xc98c69),material(0x9f684c)];
 const hair=[material(0x222334),material(0x352337),material(0x262137)],shine=[material(0x43445d),material(0x654357),material(0x59415a)];
@@ -26,15 +27,18 @@ function lock(p,m,coords,z,depth=.045){
 }
 function faceRig(h,id){
  let eyes=[],brows=[],cheeks=[];
+ const lidMat=material(0x704149,{transparent:true,opacity:0,depthWrite:false});
  for(let side of [-1,1]){
   let e=group(h);e.position.set(side*.129,.327,.292);e.scale.set(.91,.89,.23);
   oval(e,ink,0,0,0,.077,.088,.012);
   oval(e,white,0,-.004,.008,.068,.075,.012);
   let pupil=group(e);pupil.position.z=.019;
-  oval(pupil,iris,0,0,0,.045,.068,.010);
-  oval(pupil,ink,0,.008,.006,.029,.052,.010);
+  oval(pupil,iris,0,0,0,.043,.059,.010);
+  oval(pupil,ink,0,.006,.006,.027,.046,.010);
   oval(pupil,glint,-.013,.030,.016,.013,.018,.006);
   oval(pupil,glint,.018,-.024,.015,.006,.008,.004);
+  const x=side*.129;
+  tube(h,lidMat,[[x-.059,.316,.307],[x,.309,.309],[x+.059,.316,.307]],.005);
   eyes.push({e,pupil});
   let b=group(h);b.position.set(side*.13,.456,.309);
   box(b,hair[id],0,0,0,.145,.028,.026,.012);brows.push({b,side});
@@ -52,11 +56,16 @@ function faceRig(h,id){
  return (t,o)=>{
   let p=o.performance||{},happy=clamp((o.smile||0)+(p.smileDelta||0),0,1);
   let shock=o.surprise||0,anger=o.anger||0,shy=p.shy||0;
-  let blink=p.blink??0;
+  const motion=eyeMotion(t,{seed:id*7+2,blink:p.blink,autoBlink:p.autoBlink!==false,
+   gazeX:(o.gaze??(o.turn||0)*.35)+(p.gazeX||0),gazeY:(o.lookY||0)+(p.gazeY||0),
+   attentionAt:p.attentionAt,idleGaze:p.idleGaze??1});
+  lidMat.opacity=sm(motion.blink,.70,.96);
   for(let {e,pupil} of eyes){
-   e.scale.y=.89*Math.max(.06,1-blink*.97+shock*.12-happy*.05);
-   pupil.position.x=clamp((o.gaze||0)+(p.gazeX||0),-1,1)*.021;
-   pupil.position.y=clamp((o.lookY||0)+(p.gazeY||0),-1,1)*.010;
+   e.visible=motion.blink<.97;
+   e.scale.y=.80*Math.max(.035,(1-motion.blink*.985)*(1+shock*.16-happy*.07));
+   e.position.y=.327-motion.blink*.012;
+   pupil.position.x=motion.x*.016;
+   pupil.position.y=motion.y*.007;
   }
   for(let {b,side} of brows){
    b.position.y=.456+shock*.032+happy*.008-anger*.022+(p.brow||0)*side*.020;
