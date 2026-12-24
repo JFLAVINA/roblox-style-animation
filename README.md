@@ -76,3 +76,7 @@ The muxer burns word-highlighted captions when `--captions` is supplied and mixe
 ## Attribution
 
 QnVoice model and reference terms are in [vendor/licenses/NOTICE](vendor/licenses/NOTICE). Cite Asis, O. P. (2026), *Offline Filipino Speech on iOS with Quantized VoxCPM2*, [preprint](https://doi.org/10.5281/zenodo.24022272) when using QnVoice in an application. Third-party runtime provenance and licenses are in [vendor/README.md](vendor/README.md).
+
+## Living worlds and recorded voices
+
+See [Voice and world upgrades](references/voice-and-world.md) for the reusable NPC and prop controls, the street handoff demo, and importing authorized local recordings. The repository includes an importer and example playlist, without third-party voice recordings or cloned models.

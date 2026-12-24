@@ -22,7 +22,8 @@ await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const port=server.address().port;
 fs.mkdirSync(profile,{recursive:true});
 fs.rmSync(path.join(profile,"DevToolsActivePort"),{force:true});
-const proc=spawn(chrome,["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--use-angle=swiftshader","--enable-unsafe-swiftshader","--enable-webgl","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-extensions","--disable-sync","--disable-default-apps","http://127.0.0.1:"+port+"/render3d/render.html"],{windowsHide:true,stdio:"ignore"});
+const sceneQuery=process.env.BLOCK_SCENE==="world-life"?"?scene=world-life":"";
+const proc=spawn(chrome,["--headless=new","--remote-debugging-port=0","--user-data-dir="+profile,"--use-angle=swiftshader","--enable-unsafe-swiftshader","--enable-webgl","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-extensions","--disable-sync","--disable-default-apps","http://127.0.0.1:"+port+"/render3d/render.html"+sceneQuery],{windowsHide:true,stdio:"ignore"});
 let ws,encoder;
 try{
  let debug;

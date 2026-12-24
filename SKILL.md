@@ -5,6 +5,8 @@ description: Create original Roblox-style animated videos using either Teacher M
 
 # Roblox-style animation
 
+For living environments and supplied recordings, follow [Voice and world upgrades](references/voice-and-world.md). Use the shared world-life helpers for background walkers, contact shadows and prop handoffs. Import authorized local narration with `scripts/recorded_voice.py`. The importer does not clone a speaker.
+
 ## First-use setup
 
 On Windows x64, check `.runtime/config.json` in this skill directory and run `scripts/doctor.py` using `.runtime/venv/Scripts/python.exe`. If setup is missing or fails, explain the free downloads and disk requirements, then run `install.ps1` with permission to install and access the network. The [README](README.md) provides a one-command installation workflow. Never assume cloning executed the installer. Do not install paid services, collect API keys or enable posting.
