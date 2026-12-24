@@ -7,6 +7,15 @@ description: Create original Roblox-style animated videos using either Teacher M
 
 This skill provides two formats with one shared visual identity. The user's mode phrase selects the format for the current video. Read only the matching guide before planning: [Teacher Mode](references/teacher-mode.md) or [Standard Mode](references/standard-mode.md).
 
+## Approved visual quality baseline
+
+Use the approved 10-second chocolate handoff sample as the quality reference for both modes. Keep the recognizable block characters, grounded movement and readable physical interactions.
+
+- Keep feet planted during holds, match footsteps to body travel, and use contact shadows beneath each foot.
+- Show the reach, grip, transfer and release of important props. Keep each prop attached to the appropriate hand through contact. Apply this to teaching props, maps and boards as well.
+- Layer foreground, characters and background. Use motivated lighting, readable silhouettes and consistent colors.
+- Use a wide establishing view, an interaction angle and a reaction view when the scene calls for them. Keep hands, faces and key graphics visible.
+
 ## Shared visual and production standard
 
 - Build original 3D block avatars with distinct silhouettes, square heads, articulated limbs, readable faces and designed clothing. Keep character identity consistent across shots.
