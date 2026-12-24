@@ -16,6 +16,10 @@ Use the approved 10-second chocolate handoff sample as the quality reference for
 - Layer foreground, characters and background. Use motivated lighting, readable silhouettes and consistent colors.
 - Use a wide establishing view, an interaction angle and a reaction view when the scene calls for them. Keep hands, faces and key graphics visible.
 
+## Grounded interaction workflow
+
+Read [grounded animation](references/grounded-animation.md) when staging steps, prop transfers or teacher gestures. The block template includes a two-mode example and reusable foot and hand controls.
+
 ## Shared visual and production standard
 
 - Build original 3D block avatars with distinct silhouettes, square heads, articulated limbs, readable faces and designed clothing. Keep character identity consistent across shots.

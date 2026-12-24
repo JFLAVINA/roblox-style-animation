@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script><style>html,body{margin:0;background:#15212c}#world{display:none}#output{width:540px;height:960px}</style></head><body><canvas id="world" width="1080" height="1920"></canvas><canvas id="output" width="1080" height="1920"></canvas><script type="module">
+try{
+ const {start}=await import('./immersion-example.js');await start();const timeline=await(await fetch('../immersion-timeline.json')).json();
+ const world=document.getElementById('world'),out=document.getElementById('output'),c=out.getContext('2d',{alpha:false});
+ function pill(x,y,w,h,r,col){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+ function text(s,x,y,size,col='#fff1d8'){c.font=`800 ${size}px Segoe UI,Arial`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)}
+ function caption(s){c.font='700 45px Segoe UI,Arial';let words=s.split(' '),lines=[''];for(const w of words){let i=lines.length-1,v=lines[i]?lines[i]+' '+w:w;if(c.measureText(v).width>850){lines.push(w)}else lines[i]=v}let h=lines.length*55+40,y=1495;pill(62,y,956,h,25,'rgba(22,30,40,.88)');lines.forEach((l,i)=>text(l,540,y+24+27+i*55,45))}
+ window.captureAt=t=>{
+  window.__renderAt(t);c.drawImage(world,0,0);
+  const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(20,27,38,.15)');g.addColorStop(.56,'rgba(20,27,38,0)');g.addColorStop(1,'rgba(20,27,38,.35)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  pill(65,100,320,52,22,'rgba(24,34,45,.83)');text(t<8?'STANDARD MODE':'TEACHER MODE',225,127,24,'#f9d9a1');
+  const q=timeline.captions.find(x=>t>=x.start&&t<x.end);if(q)caption(q.text);
+  return out.toDataURL('image/jpeg',.98);
+ };
+}catch(e){window.__sceneError=String(e.stack||e)}
+</script></body></html>
